@@ -46,8 +46,10 @@ export function AppHeader() {
                 {/* Search bar */}
                 <form onSubmit={handleSearch} className="hidden sm:flex flex-1 max-w-lg mx-auto">
                     <div className="relative w-full">
-                        <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-gray-400" />
+                        <label htmlFor="header-search" className="sr-only">Search posts</label>
+                        <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-gray-400" aria-hidden="true" />
                         <input
+                            id="header-search"
                             type="text"
                             value={searchQuery}
                             onChange={(e) => setSearchQuery(e.target.value)}

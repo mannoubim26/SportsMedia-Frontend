@@ -12,6 +12,10 @@ import EditPost from './pages/EditPost'
 import Profile from './pages/Profile'
 import EditProfile from './pages/EditProfile'
 import Search from './pages/Search'
+import PublicProfile from './pages/PublicProfile'
+import PrivacyPolicy from './pages/PrivacyPolicy'
+import TermsOfService from './pages/TermsOfService'
+import Contact from './pages/Contact'
 
 export default function Router() {
     return (
@@ -27,6 +31,10 @@ export default function Router() {
                 <Route path="" element={<Home />} />
                 <Route path="search" element={<Search />} />
                 <Route path="post/:id" element={<PostDetail />} />
+                <Route path="user/:userId" element={<PublicProfile />} />
+                <Route path="privacy" element={<PrivacyPolicy />} />
+                <Route path="terms" element={<TermsOfService />} />
+                <Route path="contact" element={<Contact />} />
                 <Route
                     path="create-post"
                     element={<ProtectedRoute><CreatePost /></ProtectedRoute>}

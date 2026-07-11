@@ -103,14 +103,21 @@ export function PostCard({ post, onDeleted }: PostCardProps) {
             {/* Header */}
             <div className="flex items-start justify-between p-4 pb-3">
                 <div className="flex items-center gap-3">
-                    <Avatar className="w-10 h-10 border-2 border-gray-100">
-                        {authorAvatar && <AvatarImage src={authorAvatar} alt={post.author_name} className="object-cover" />}
-                        <AvatarFallback className="bg-blue-600 text-white text-sm font-semibold">
-                            {getInitials(post.author_name)}
-                        </AvatarFallback>
-                    </Avatar>
+                    <Link to={`/user/${post.author_id}`} aria-label={`View ${post.author_name}'s profile`}>
+                        <Avatar className="w-10 h-10 border-2 border-gray-100">
+                            {authorAvatar && <AvatarImage src={authorAvatar} alt={post.author_name} className="object-cover" />}
+                            <AvatarFallback className="bg-blue-600 text-white text-sm font-semibold">
+                                {getInitials(post.author_name)}
+                            </AvatarFallback>
+                        </Avatar>
+                    </Link>
                     <div>
-                        <p className="font-semibold text-gray-900 text-sm leading-tight">{post.author_name}</p>
+                        <Link
+                            to={`/user/${post.author_id}`}
+                            className="font-semibold text-gray-900 text-sm leading-tight hover:text-blue-600 transition-colors"
+                        >
+                            {post.author_name}
+                        </Link>
                         <p className="text-xs text-gray-400 mt-0.5">{formatDate(post.created_at)}</p>
                     </div>
                 </div>
@@ -123,8 +130,11 @@ export function PostCard({ post, onDeleted }: PostCardProps) {
                     {isOwner && (
                         <DropdownMenu>
                             <DropdownMenuTrigger asChild>
-                                <button className="p-1.5 text-gray-400 hover:text-gray-600 hover:bg-gray-100 rounded-full transition-colors">
-                                    <MoreVertical className="w-4 h-4" />
+                                <button
+                                    className="p-1.5 text-gray-400 hover:text-gray-600 hover:bg-gray-100 rounded-full transition-colors"
+                                    aria-label="Post options"
+                                >
+                                    <MoreVertical className="w-4 h-4" aria-hidden="true" />
                                 </button>
                             </DropdownMenuTrigger>
                             <DropdownMenuContent align="end">
@@ -196,6 +206,7 @@ export function PostCard({ post, onDeleted }: PostCardProps) {
                 <button
                     onClick={handleLike}
                     disabled={likeBusy}
+                    aria-label={liked ? 'Unlike post' : 'Like post'}
                     className={cn(
                         'flex items-center gap-1.5 text-sm font-medium px-3 py-1.5 rounded-full transition-colors disabled:opacity-60',
                         liked
@@ -203,19 +214,21 @@ export function PostCard({ post, onDeleted }: PostCardProps) {
                             : 'text-gray-500 hover:bg-gray-100 hover:text-red-500'
                     )}
                 >
-                    <Heart className={cn('w-4 h-4', liked && 'fill-red-500')} />
+                    <Heart className={cn('w-4 h-4', liked && 'fill-red-500')} aria-hidden="true" />
                     <span>{likes}</span>
                 </button>
                 <Link
                     to={`/post/${post.post_id}`}
+                    aria-label={`View ${post.total_comments} comment${post.total_comments !== 1 ? 's' : ''}`}
                     className="flex items-center gap-1.5 text-sm font-medium text-gray-500 hover:bg-gray-100 hover:text-blue-600 px-3 py-1.5 rounded-full transition-colors"
                 >
-                    <MessageCircle className="w-4 h-4" />
+                    <MessageCircle className="w-4 h-4" aria-hidden="true" />
                     <span>{post.total_comments}</span>
                 </Link>
                 <button
                     onClick={handleShare}
                     disabled={shareBusy}
+                    aria-label={shared ? 'Remove share' : 'Share post'}
                     className={cn(
                         'flex items-center gap-1.5 text-sm font-medium px-3 py-1.5 rounded-full transition-colors disabled:opacity-60',
                         shared
@@ -223,7 +236,7 @@ export function PostCard({ post, onDeleted }: PostCardProps) {
                             : 'text-gray-500 hover:bg-gray-100 hover:text-green-600'
                     )}
                 >
-                    <Share2 className="w-4 h-4" />
+                    <Share2 className="w-4 h-4" aria-hidden="true" />
                     <span>{shares}</span>
                 </button>
             </div>

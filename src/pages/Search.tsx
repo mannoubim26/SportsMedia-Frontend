@@ -74,8 +74,10 @@ export default function Search() {
 
             {/* Search input */}
             <div className="relative">
-                <SearchIcon className="absolute left-4 top-1/2 -translate-y-1/2 w-5 h-5 text-gray-400" />
+                <label htmlFor="search-query" className="sr-only">Search posts</label>
+                <SearchIcon className="absolute left-4 top-1/2 -translate-y-1/2 w-5 h-5 text-gray-400" aria-hidden="true" />
                 <input
+                    id="search-query"
                     type="text"
                     value={query}
                     onChange={handleChange}

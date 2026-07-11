@@ -21,6 +21,10 @@ export function getProfile(): Promise<Profile> {
   return api.get<Profile>('/profile')
 }
 
+export function getPublicProfile(userId: number | string): Promise<Profile> {
+  return api.get<Profile>(`/profile/${userId}`)
+}
+
 export function updateProfile(input: ProfileInput): Promise<Profile> {
   return api.put<Profile>('/profile', toFormData(input))
 }

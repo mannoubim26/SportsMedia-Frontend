@@ -56,7 +56,7 @@ export default function Register() {
                 email: form.email.trim(),
                 password: form.password,
             })
-            addToast('Account created! Welcome to SportsSocial 🎉', 'success')
+            addToast('Account created! Welcome to SportsMedia 🎉', 'success')
             navigate('/', { replace: true })
         } catch (err) {
             setError(err instanceof Error ? err.message : 'Registration failed. Please try again.')
@@ -86,8 +86,9 @@ export default function Register() {
 
                 <div className="grid grid-cols-2 gap-3">
                     <div className="col-span-2 sm:col-span-1">
-                        <label className="block text-sm font-medium text-gray-700 mb-1.5">Full Name</label>
+                        <label htmlFor="reg-name" className="block text-sm font-medium text-gray-700 mb-1.5">Full Name</label>
                         <input
+                            id="reg-name"
                             name="name"
                             type="text"
                             value={form.name}
@@ -99,8 +100,9 @@ export default function Register() {
                         />
                     </div>
                     <div className="col-span-2 sm:col-span-1">
-                        <label className="block text-sm font-medium text-gray-700 mb-1.5">Age</label>
+                        <label htmlFor="reg-age" className="block text-sm font-medium text-gray-700 mb-1.5">Age</label>
                         <input
+                            id="reg-age"
                             name="age"
                             type="number"
                             value={form.age}
@@ -115,8 +117,9 @@ export default function Register() {
                 </div>
 
                 <div>
-                    <label className="block text-sm font-medium text-gray-700 mb-1.5">Email</label>
+                    <label htmlFor="reg-email" className="block text-sm font-medium text-gray-700 mb-1.5">Email</label>
                     <input
+                        id="reg-email"
                         name="email"
                         type="email"
                         value={form.email}
@@ -129,9 +132,10 @@ export default function Register() {
                 </div>
 
                 <div>
-                    <label className="block text-sm font-medium text-gray-700 mb-1.5">Password</label>
+                    <label htmlFor="reg-password" className="block text-sm font-medium text-gray-700 mb-1.5">Password</label>
                     <div className="relative">
                         <input
+                            id="reg-password"
                             name="password"
                             type={showPassword ? 'text' : 'password'}
                             value={form.password}
@@ -153,9 +157,10 @@ export default function Register() {
                 </div>
 
                 <div>
-                    <label className="block text-sm font-medium text-gray-700 mb-1.5">Confirm Password</label>
+                    <label htmlFor="reg-confirm-password" className="block text-sm font-medium text-gray-700 mb-1.5">Confirm Password</label>
                     <div className="relative">
                         <input
+                            id="reg-confirm-password"
                             name="confirmPassword"
                             type={showConfirm ? 'text' : 'password'}
                             value={form.confirmPassword}

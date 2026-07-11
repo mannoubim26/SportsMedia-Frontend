@@ -11,13 +11,13 @@ type AppConfigType = {
 }
 
 export const appConfig: AppConfigType = {
-    name: import.meta.env.VITE_APP_NAME ?? "SportsSocial",
+    name: import.meta.env.VITE_APP_NAME ?? "SportsMedia",
     github: {
-        title: "SportsSocial",
+        title: "SportsMedia",
         url: "#",
     },
     author: {
-        name: "SportsSocial Team",
+        name: "SportsMedia Team",
         url: "#",
     }
 }

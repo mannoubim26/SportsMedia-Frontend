@@ -150,9 +150,10 @@ export default function EditProfile() {
                                 </button>
                             )}
                         </div>
-                        <label className="text-sm font-medium text-blue-600 hover:text-blue-700 cursor-pointer">
+                        <label htmlFor="edit-profile-photo" className="text-sm font-medium text-blue-600 hover:text-blue-700 cursor-pointer">
                             Change photo
                             <input
+                                id="edit-profile-photo"
                                 type="file"
                                 accept="image/png,image/jpeg,image/jpg"
                                 onChange={handlePictureChange}
@@ -164,10 +165,11 @@ export default function EditProfile() {
 
                     {/* Name */}
                     <div>
-                        <label className="block text-sm font-medium text-gray-700 mb-1.5">
+                        <label htmlFor="edit-name" className="block text-sm font-medium text-gray-700 mb-1.5">
                             Full Name <span className="text-red-500">*</span>
                         </label>
                         <input
+                            id="edit-name"
                             name="name"
                             type="text"
                             value={form.name}
@@ -181,8 +183,9 @@ export default function EditProfile() {
 
                     {/* Age */}
                     <div>
-                        <label className="block text-sm font-medium text-gray-700 mb-1.5">Age</label>
+                        <label htmlFor="edit-age" className="block text-sm font-medium text-gray-700 mb-1.5">Age</label>
                         <input
+                            id="edit-age"
                             name="age"
                             type="number"
                             value={form.age}
@@ -196,10 +199,11 @@ export default function EditProfile() {
 
                     {/* Bio */}
                     <div>
-                        <label className="block text-sm font-medium text-gray-700 mb-1.5">
+                        <label htmlFor="edit-bio" className="block text-sm font-medium text-gray-700 mb-1.5">
                             Bio <span className="text-gray-400 text-xs">(optional)</span>
                         </label>
                         <textarea
+                            id="edit-bio"
                             name="bio"
                             value={form.bio}
                             onChange={handleChange}

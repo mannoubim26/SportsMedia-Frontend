@@ -127,10 +127,11 @@ export default function CreatePost() {
                 <form onSubmit={handleSubmit} className="px-6 py-5 space-y-5">
                     {/* Title */}
                     <div>
-                        <label className="block text-sm font-medium text-gray-700 mb-1.5">
+                        <label htmlFor="post-title" className="block text-sm font-medium text-gray-700 mb-1.5">
                             Title <span className="text-red-500">*</span>
                         </label>
                         <input
+                            id="post-title"
                             name="title"
                             type="text"
                             value={form.title}
@@ -144,10 +145,11 @@ export default function CreatePost() {
 
                     {/* Description */}
                     <div>
-                        <label className="block text-sm font-medium text-gray-700 mb-1.5">
+                        <label htmlFor="post-description" className="block text-sm font-medium text-gray-700 mb-1.5">
                             Description <span className="text-gray-400 text-xs">(optional)</span>
                         </label>
                         <textarea
+                            id="post-description"
                             name="description"
                             value={form.description}
                             onChange={handleChange}
@@ -160,10 +162,11 @@ export default function CreatePost() {
 
                     {/* Category */}
                     <div>
-                        <label className="block text-sm font-medium text-gray-700 mb-1.5">
+                        <label htmlFor="post-category" className="block text-sm font-medium text-gray-700 mb-1.5">
                             Category <span className="text-red-500">*</span>
                         </label>
                         <select
+                            id="post-category"
                             name="category_id"
                             value={form.category_id}
                             onChange={handleChange}
@@ -179,11 +182,12 @@ export default function CreatePost() {
 
                     {/* Image upload */}
                     <div>
-                        <label className="block text-sm font-medium text-gray-700 mb-1.5">
-                            <ImagePlus className="inline w-4 h-4 mr-1" />
+                        <label htmlFor="post-image" className="block text-sm font-medium text-gray-700 mb-1.5">
+                            <ImagePlus className="inline w-4 h-4 mr-1" aria-hidden="true" />
                             Image <span className="text-gray-400 text-xs">(optional, JPG/PNG, max 5 MB)</span>
                         </label>
                         <input
+                            id="post-image"
                             type="file"
                             accept="image/png,image/jpeg,image/jpg"
                             onChange={handleImageChange}
@@ -211,7 +215,7 @@ export default function CreatePost() {
 
                     {/* Hashtags */}
                     <div>
-                        <label className="block text-sm font-medium text-gray-700 mb-1.5">
+                        <label htmlFor="post-hashtags" className="block text-sm font-medium text-gray-700 mb-1.5">
                             Hashtags <span className="text-gray-400 text-xs">(press Enter or comma to add)</span>
                         </label>
                         <div className="flex flex-wrap gap-1.5 p-2.5 bg-gray-50 border border-gray-200 rounded-xl focus-within:border-blue-400 focus-within:bg-white transition-colors min-h-[44px]">
@@ -225,12 +229,14 @@ export default function CreatePost() {
                                         type="button"
                                         onClick={() => removeTag(tag)}
                                         className="hover:text-red-500 transition-colors"
+                                        aria-label={`Remove tag ${tag}`}
                                     >
                                         <X className="w-3 h-3" />
                                     </button>
                                 </span>
                             ))}
                             <input
+                                id="post-hashtags"
                                 type="text"
                                 value={tagInput}
                                 onChange={(e) => setTagInput(e.target.value)}

@@ -9,8 +9,8 @@ export default function Dashboard() {
             </PageHeader>
             <Card>
                 <CardHeader>
-                    <CardTitle>React Shadcn Starter</CardTitle>
-                    <CardDescription>React + Vite + TypeScript template for building apps with shadcn/ui.</CardDescription>
+                    <CardTitle>SportsMedia</CardTitle>
+                    <CardDescription>Sports social platform built with React, Vite, and shadcn/ui.</CardDescription>
                 </CardHeader>
             </Card>
         </>

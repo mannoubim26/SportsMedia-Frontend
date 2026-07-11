@@ -49,10 +49,18 @@ export function CommentSection({ postId, onCountChange }: CommentSectionProps) {
         e.preventDefault()
         if (!text.trim() || submitting) return
         setSubmitting(true)
+        const optimisticText = text.trim()
         try {
-            const created = await commentsApi.addComment(postId, text.trim())
+            const created = await commentsApi.addComment(postId, optimisticText)
+            // Enrich with current user data in case the API doesn't return author fields
+            const enriched = {
+                ...created,
+                author_name: created.author_name || currentUser?.name || 'You',
+                author_picture: created.author_picture ?? null,
+                text: created.text || optimisticText,
+            }
             setComments((prev) => {
-                const next = [...prev, created]
+                const next = [...prev, enriched]
                 onCountChange?.(next.length)
                 return next
             })
@@ -103,18 +111,23 @@ export function CommentSection({ postId, onCountChange }: CommentSectionProps) {
                         const isCommentOwner = currentUser?.userId === comment.author_id
                         return (
                             <div key={comment.comment_id} className="flex gap-3 group">
-                                <Avatar className="w-8 h-8 shrink-0 border border-gray-100">
-                                    {avatar && <AvatarImage src={avatar} alt={comment.author_name} className="object-cover" />}
-                                    <AvatarFallback className="bg-green-500 text-white text-xs font-semibold">
-                                        {getInitials(comment.author_name)}
-                                    </AvatarFallback>
-                                </Avatar>
+                                <Link to={`/user/${comment.author_id}`} aria-label={`View ${comment.author_name}'s profile`}>
+                                    <Avatar className="w-8 h-8 shrink-0 border border-gray-100">
+                                        {avatar && <AvatarImage src={avatar} alt={comment.author_name} className="object-cover" />}
+                                        <AvatarFallback className="bg-green-500 text-white text-xs font-semibold">
+                                            {getInitials(comment.author_name)}
+                                        </AvatarFallback>
+                                    </Avatar>
+                                </Link>
                                 <div className="flex-1 min-w-0">
                                     <div className="bg-gray-50 rounded-2xl rounded-tl-none px-3 py-2">
                                         <div className="flex items-center justify-between gap-2">
-                                            <p className="text-xs font-semibold text-gray-900 mb-0.5">
+                                            <Link
+                                                to={`/user/${comment.author_id}`}
+                                                className="text-xs font-semibold text-gray-900 mb-0.5 hover:text-blue-600 transition-colors"
+                                            >
                                                 {comment.author_name}
-                                            </p>
+                                            </Link>
                                             {isCommentOwner && (
                                                 <button
                                                     onClick={() => handleDelete(comment.comment_id)}
@@ -146,7 +159,9 @@ export function CommentSection({ postId, onCountChange }: CommentSectionProps) {
                             </AvatarFallback>
                         </Avatar>
                         <div className="flex-1 flex gap-2">
+                            <label htmlFor={`comment-input-${postId}`} className="sr-only">Write a comment</label>
                             <input
+                                id={`comment-input-${postId}`}
                                 type="text"
                                 value={text}
                                 onChange={(e) => setText(e.target.value)}
