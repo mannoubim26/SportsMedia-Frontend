@@ -25,6 +25,10 @@ export function getFeed(page = 1, limit = 10): Promise<Feed> {
   return api.get<Feed>(`/posts?page=${page}&limit=${limit}`)
 }
 
+export function getByHashtag(hashtag: string, page = 1, limit = 10): Promise<Feed> {
+  return api.get<Feed>(`/posts?page=${page}&limit=${limit}&hashtag=${encodeURIComponent(hashtag)}`)
+}
+
 export function getPost(id: number | string): Promise<Post> {
   return api.get<Post>(`/posts/${id}`)
 }
