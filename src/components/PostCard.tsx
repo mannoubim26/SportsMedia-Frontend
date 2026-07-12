@@ -145,6 +145,7 @@ export function PostCard({ post, onDeleted }: PostCardProps) {
                                 </DropdownMenuItem>
                                 <DropdownMenuItem
                                     onClick={handleDelete}
+                                    onSelect={(e) => { if (!confirmDelete) e.preventDefault() }}
                                     className={cn(
                                         'cursor-pointer flex items-center gap-2',
                                         confirmDelete

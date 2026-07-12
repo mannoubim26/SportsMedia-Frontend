@@ -136,8 +136,8 @@ export default function Home() {
             </div>
 
             {/* Right sidebar — trending (desktop only) */}
-            <aside className="hidden xl:flex flex-col gap-4 w-64 shrink-0">
-                <div className="bg-white rounded-2xl border border-gray-200 shadow-sm p-4 sticky top-24">
+            <aside className="hidden xl:flex flex-col gap-4 w-64 shrink-0 sticky top-24 self-start">
+                <div className="bg-white rounded-2xl border border-gray-200 shadow-sm p-4">
                     <div className="flex items-center gap-2 mb-4">
                         <TrendingUp className="w-4 h-4 text-green-500" />
                         <p className="text-sm font-semibold text-gray-900">Trending Categories</p>
