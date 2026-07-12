@@ -22,7 +22,7 @@ export function getProfile(): Promise<Profile> {
 }
 
 export function getPublicProfile(userId: number | string): Promise<Profile> {
-  return api.get<Profile>(`/profile/${userId}`)
+  return api.get<Profile>(`/users/${userId}/profile`)
 }
 
 export function updateProfile(input: ProfileInput): Promise<Profile> {

@@ -25,6 +25,10 @@ export function getFeed(page = 1, limit = 10): Promise<Feed> {
   return api.get<Feed>(`/posts?page=${page}&limit=${limit}`)
 }
 
+export function getUserPosts(userId: number | string, page = 1, limit = 10): Promise<Feed> {
+  return api.get<Feed>(`/users/${userId}/posts?page=${page}&limit=${limit}`)
+}
+
 export function getPost(id: number | string): Promise<Post> {
   return api.get<Post>(`/posts/${id}`)
 }

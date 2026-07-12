@@ -40,7 +40,7 @@ export default function Search() {
     }, [addToast])
 
     const results = useMemo(() => {
-        const q = query.trim().toLowerCase()
+        const q = query.trim().toLowerCase().replace(/^#/, '')
         if (!q) return []
         return posts.filter(
             (p) =>

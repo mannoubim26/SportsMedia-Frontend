@@ -29,12 +29,12 @@ export default function PublicProfile() {
         setNotFound(false)
         Promise.all([
             profileApi.getPublicProfile(userId),
-            postsApi.getFeed(1, FEED_LIMIT),
+            postsApi.getUserPosts(userId, 1, FEED_LIMIT),
         ])
             .then(([prof, feed]) => {
                 if (!active) return
                 setProfile(prof)
-                setPosts(feed.posts.filter((p) => p.author_id === prof.user_id))
+                setPosts(feed.posts)
             })
             .catch((err) => {
                 if (!active) return
